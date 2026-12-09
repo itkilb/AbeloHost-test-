@@ -27,7 +27,7 @@ final class Application
 
             http_response_code(200);
 
-            echo $response;
+            $this->output($response);
 
         } catch (NotFoundException $exception) {
             $this->renderError(404, '404 Not Found');
@@ -42,7 +42,7 @@ final class Application
 
             http_response_code(405);
 
-            echo '405 Method Not Allowed';
+            $this->output('405 Method Not Allowed');
 
         } catch (Throwable $exception) {
             error_log((string) $exception);
@@ -54,6 +54,13 @@ final class Application
         }
     }
 
+    private function output(string $body): void
+    {
+        if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'HEAD') {
+            echo $body;
+        }
+    }
+
     private function renderError(
         int $status,
         string $fallback,
@@ -61,13 +68,13 @@ final class Application
         http_response_code($status);
 
         try {
-            echo $this->view->render(
+            $this->output($this->view->render(
                 "errors/{$status}.tpl"
-            );
+            ));
         } catch (Throwable $exception) {
             error_log((string) $exception);
 
-            echo $fallback;
+            $this->output($fallback);
         }
     }
 }

@@ -2,37 +2,18 @@
 
 declare(strict_types=1);
 
+use App\Controllers\ArticleController;
+use App\Controllers\CategoryController;
+use App\Controllers\HomeController;
 use App\Core\Router;
-use App\Core\View;
 
 return static function (
     Router $router,
-    View $view,
+    HomeController $homeController,
+    CategoryController $categoryController,
+    ArticleController $articleController,
 ): void {
-    $router->get(
-        '/',
-        static fn (): string => $view->render(
-            'home.tpl',
-            [
-                'heading' => 'Добро пожаловать в DevBlog',
-                'description' => 'Блог о разработке и технологиях.',
-            ]
-        )
-    );
-
-    $router->get(
-        '/category/{id}',
-        static fn (string $id): string => $view->render(
-            'category.tpl',
-            ['id' => $id]
-        )
-    );
-
-    $router->get(
-        '/article/{id}',
-        static fn (string $id): string => $view->render(
-            'article.tpl',
-            ['id' => $id]
-        )
-    );
+    $router->get('/', [$homeController, 'index']);
+    $router->get('/category/{id}', [$categoryController, 'show']);
+    $router->get('/article/{id}', [$articleController, 'show']);
 };

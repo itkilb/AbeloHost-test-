@@ -45,8 +45,11 @@ final class Router
                 continue;
             }
 
-            if ($route['method'] !== $method) {
+            if ($route['method'] !== $method && !($method === 'HEAD' && $route['method'] === 'GET')) {
                 $allowedMethods[] = $route['method'];
+                if ($route['method'] === 'GET') {
+                    $allowedMethods[] = 'HEAD';
+                }
 
                 continue;
             }
