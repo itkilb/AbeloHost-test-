@@ -3,3 +3,5 @@
 vendor
 var
 .env
+storage/smarty/compile/*
+storage/smarty/cache/*

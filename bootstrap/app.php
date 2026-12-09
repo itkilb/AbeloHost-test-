@@ -4,13 +4,31 @@ declare(strict_types=1);
 
 use App\Core\Application;
 use App\Core\Router;
+use App\Core\View;
+use Smarty\Smarty;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+$root = dirname(__DIR__);
+
+$config = require $root . '/src/config/smarty.php';
+
+$smarty = new Smarty();
+
+$smarty->setTemplateDir($config['template_dir']);
+$smarty->setCompileDir($config['compile_dir']);
+$smarty->setCacheDir($config['cache_dir']);
+
+$smarty->setCaching($config['caching']);
+$smarty->setCompileCheck($config['compile_check']);
+$smarty->setEscapeHtml($config['escape_html']);
+
+$view = new View($smarty);
+
 $router = new Router();
 
-$registerRoutes = require dirname(__DIR__) . '/src/routes/web.php';
+$registerRoutes = require $root . '/src/routes/web.php';
 
-$registerRoutes($router);
+$registerRoutes($router, $view);
 
-return new Application($router);
+return new Application($router, $view);

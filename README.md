@@ -19,7 +19,7 @@ docker compose up -d
 docker compose exec app composer db:setup
 ```
 
-Сайт: http://localhost:8080. PHP и шаблоны можно менять без пересборки.
+Сайт: http://localhost:8080. PHP и шаблоны можно менять без пересборки. Шаблоны находятся в `src/resources/views/`; кеш Smarty хранится в отдельном Docker volume `smarty_storage`.
 
 ## База данных
 

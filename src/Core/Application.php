@@ -12,10 +12,13 @@ final class Application
 {
     public function __construct(
         private readonly Router $router,
+        private readonly View $view,
     ) {}
 
     public function run(): void
     {
+        header('Content-Type: text/html; charset=UTF-8');
+
         try {
             $response = $this->router->dispatch(
                 $_SERVER['REQUEST_METHOD'] ?? 'GET',
@@ -27,13 +30,9 @@ final class Application
             echo $response;
 
         } catch (NotFoundException $exception) {
-            http_response_code(404);
-
-            echo '404 Not Found';
+            $this->renderError(404, '404 Not Found');
 
         } catch (MethodNotAllowedException $exception) {
-            http_response_code(405);
-
             header(
                 'Allow: ' . implode(
                     ', ',
@@ -41,14 +40,34 @@ final class Application
                 )
             );
 
+            http_response_code(405);
+
             echo '405 Method Not Allowed';
 
         } catch (Throwable $exception) {
             error_log((string) $exception);
 
-            http_response_code(500);
+            $this->renderError(
+                500,
+                '500 Internal Server Error'
+            );
+        }
+    }
 
-            echo '500 Internal Server Error';
+    private function renderError(
+        int $status,
+        string $fallback,
+    ): void {
+        http_response_code($status);
+
+        try {
+            echo $this->view->render(
+                "errors/{$status}.tpl"
+            );
+        } catch (Throwable $exception) {
+            error_log((string) $exception);
+
+            echo $fallback;
         }
     }
 }

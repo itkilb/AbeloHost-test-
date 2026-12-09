@@ -16,6 +16,7 @@ services:
     volumes:
       - ./:/app
       - app_var:/app/var
+      - smarty_storage:/app/storage/smarty
     restart: unless-stopped
 
   mysql:
@@ -40,3 +41,4 @@ services:
 volumes:
   mysql_data:
   app_var:
+  smarty_storage:

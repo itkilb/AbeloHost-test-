@@ -9,7 +9,8 @@ COPY composer.json composer.lock ./
 RUN composer install --no-interaction --prefer-dist --no-progress --optimize-autoloader
 COPY . .
 RUN composer dump-autoload --optimize --no-interaction \
-    && mkdir -p var/templates_c var/cache && chown -R www-data:www-data var
+    && mkdir -p var/templates_c var/cache storage/smarty/compile storage/smarty/cache \
+    && chown -R www-data:www-data var storage/smarty
 USER www-data
 EXPOSE 8000
 ENTRYPOINT ["rapira"]
