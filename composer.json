@@ -9,5 +9,33 @@
         "sort-packages": true
     },
     "description": "Starter PHP application with Smarty and Rapira",
-    "license": "proprietary"
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Database\\Seeders\\": "src/database/Seeders/"
+        }
+    },
+    "scripts": {
+        "db:migrate": "@php src/database/migrate.php",
+        "db:seed": "@php src/database/seed.php",
+        "db:seed:reset": "@php src/database/seed.php --reset",
+        "db:setup": [
+            "@db:migrate",
+            "@db:seed"
+        ]
+    },
+    "scripts-descriptions": {
+        "db:migrate": "Create database tables",
+        "db:seed": "Populate database with sample data",
+        "db:seed:reset": "Replace existing data with sample data",
+        "db:setup": "Create and populate database"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.24"
+    }
 }

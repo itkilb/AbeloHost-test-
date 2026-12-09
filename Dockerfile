@@ -8,7 +8,8 @@ RUN docker-php-ext-install pdo_mysql
 COPY composer.json composer.lock ./
 RUN composer install --no-interaction --prefer-dist --no-progress --optimize-autoloader
 COPY . .
-RUN mkdir -p var/templates_c var/cache && chown -R www-data:www-data var
+RUN composer dump-autoload --optimize --no-interaction \
+    && mkdir -p var/templates_c var/cache && chown -R www-data:www-data var
 USER www-data
 EXPOSE 8000
 ENTRYPOINT ["rapira"]

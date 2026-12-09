@@ -14,10 +14,8 @@ services:
       mysql:
         condition: service_healthy
     volumes:
-      - ./public:/app/public:ro
-      - ./templates:/app/templates:ro
-      - ./rapira.toml:/app/rapira.toml:ro
-      - ./src:/app/src:ro
+      - ./:/app
+      - app_var:/app/var
     restart: unless-stopped
 
   mysql:
@@ -41,3 +39,4 @@ services:
 
 volumes:
   mysql_data:
+  app_var:
