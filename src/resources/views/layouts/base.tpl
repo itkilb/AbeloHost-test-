@@ -13,13 +13,16 @@
         {block name="title"}Блог{/block}
     </title>
 
+    <link rel="stylesheet" href="/assets/css/app.css">
+
     {block name="styles"}{/block}
 </head>
 <body>
+<a href="#main-content" class="skip-link">Перейти к содержимому</a>
 
 {include file="components/header.tpl"}
 
-<main class="container">
+<main id="main-content" class="container">
     {block name="content"}{/block}
 </main>
 

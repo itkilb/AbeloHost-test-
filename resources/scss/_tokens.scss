@@ -1,0 +1,11 @@
+$ink: #202c29;
+$muted: #65716a;
+$paper: #f7f8f3;
+$white: #fff;
+$line: #dfe5dc;
+$accent: #2c624b;
+$radius: 18px;
+
+@mixin mobile {
+  @media (max-width: 640px) { @content; }
+}

@@ -7,7 +7,11 @@
 
 {block name="content"}
 
-    <h1 class="page-title">Последние статьи</h1>
+    <div class="page-intro">
+        <div class="eyebrow">Заметки разработчика</div>
+        <h1 class="page-title">Код. Идеи. Практика.</h1>
+        <p>Статьи о разработке и технологиях. Выберите тему и найдите что-то полезное для своего следующего проекта.</p>
+    </div>
 
     {foreach $categories as $category}
 

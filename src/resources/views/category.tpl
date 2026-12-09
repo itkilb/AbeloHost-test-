@@ -3,11 +3,14 @@
 {block name="title"}{$category.name} — DevBlog{/block}
 
 {block name="content"}
-    <h1>{$category.name}</h1>
-    <p>{$category.description}</p>
-    <p>Статей: {$total}</p>
+    <div class="page-intro">
+        <div class="eyebrow">Категория</div>
+        <h1>{$category.name}</h1>
+        <p>{$category.description}</p>
+    </div>
+    <p class="category-count">Статей: {$total}</p>
 
-    <form method="get" action="/category/{$category.id}">
+    <form class="sort-form" method="get" action="/category/{$category.id}">
         <label for="sort">Сортировка</label>
         <select id="sort" name="sort">
             <option value="date"{if $sort == 'date'} selected{/if}>По дате публикации</option>

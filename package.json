@@ -1,0 +1,11 @@
+{
+  "name": "devblog-styles",
+  "private": true,
+  "scripts": {
+    "build:css": "sass --style=compressed --no-source-map resources/scss/app.scss public/assets/css/app.css",
+    "watch:css": "sass --watch --no-source-map resources/scss/app.scss:public/assets/css/app.css"
+  },
+  "devDependencies": {
+    "sass": "^1.93.0"
+  }
+}

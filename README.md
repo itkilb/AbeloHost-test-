@@ -53,6 +53,18 @@ docker compose exec --user root app composer dump-autoload
 
 Каталог `vendor/` общий для IDE и контейнера. После установки пакетов пересборка не нужна.
 
+## Стили (SCSS)
+
+Готовый CSS включён в репозиторий. Для изменения стилей нужен Node.js 20.19+:
+
+```sh
+npm ci
+npm run build:css   # Разовая сборка
+npm run watch:css   # Следить за изменениями SCSS
+```
+
+Исходники: `resources/scss/`, результат: `public/assets/css/app.css`. После изменения SCSS коммитьте и скомпилированный CSS.
+
 ## Управление
 
 ```sh

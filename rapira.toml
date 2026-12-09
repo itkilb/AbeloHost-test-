@@ -1,5 +1,10 @@
 [http]
 listen = "0.0.0.0:8000"
+middleware = ["static"]
+
+[http.static]
+root = "public"
+forbid = [".php"]
 
 [http.pool]
 # PHP 8.5.13 in the base image requires a single worker with OPcache.

@@ -1,0 +1,45 @@
+@use 'tokens' as t;
+
+.page-intro {
+  padding-bottom: 36px;
+  border-bottom: 1px solid t.$line;
+  margin-bottom: 44px;
+  h1 { max-width: 900px; }
+  p { max-width: 650px; margin-bottom: 0; color: t.$muted; font-size: 1.05rem; }
+}
+.eyebrow { color: t.$accent; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 16px; }
+.category-section {
+  margin-bottom: 52px;
+  &:last-child { margin-bottom: 0; }
+  &__header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 10px; }
+  &__title { margin-bottom: 0; }
+  &__link { flex-shrink: 0; font-size: .9rem; font-weight: 600; text-decoration: none; }
+  &__link::after { content: ' ↗'; }
+  &__description { color: t.$muted; font-size: .95rem; margin-bottom: 24px; }
+}
+.category-count { color: t.$muted; font-size: .9rem; }
+.article {
+  max-width: 840px; margin-inline: auto;
+  h1 { max-width: 800px; }
+  &__image { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: t.$radius; margin-block: 28px; background: #e8eee4; }
+  &__description { font-size: 1.2rem; line-height: 1.7; color: t.$muted; }
+  &__meta { display: flex; flex-wrap: wrap; gap: 20px; color: t.$muted; font-size: .85rem; }
+  &__categories { padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-block: 24px; }
+  &__categories a { display: block; padding: 5px 14px; background: #e5ede2; border-radius: 999px; font-size: .8rem; text-decoration: none; }
+  &__content { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.08rem; line-height: 1.9; padding-block: 12px 32px; }
+}
+.related { margin-top: 52px; padding-top: 40px; border-top: 1px solid t.$line; }
+.error {
+  text-align: center; padding-block: 64px;
+  h1 { font-size: clamp(5rem, 20vw, 9rem); color: t.$accent; margin-bottom: 8px; }
+  p { color: t.$muted; }
+  a { display: inline-block; padding: 10px 20px; border: 1px solid t.$line; border-radius: 8px; background: t.$white; }
+}
+@include t.mobile {
+  .page-intro { padding-bottom: 28px; margin-bottom: 32px; }
+  .category-section { margin-bottom: 36px; }
+  .category-section__header { align-items: center; }
+  .category-section__link { font-size: .8rem; }
+  .article__description { font-size: 1.05rem; }
+  .article__content { font-size: 1rem; }
+}

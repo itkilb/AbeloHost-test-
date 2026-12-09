@@ -5,3 +5,4 @@ var
 .env
 storage/smarty/compile/*
 storage/smarty/cache/*
+node_modules
