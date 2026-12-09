@@ -1,0 +1,8 @@
+[http]
+listen = "0.0.0.0:8000"
+
+[http.pool]
+# PHP 8.5.13 in the base image requires a single worker with OPcache.
+workers = 1
+entrypoint = "/app/public/index.php"
+mode = "classic"

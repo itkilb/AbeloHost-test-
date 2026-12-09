@@ -1,0 +1,13 @@
+{
+    "name": "testing/smarty-rapira",
+    "type": "project",
+    "require": {
+        "php": "^8.5",
+        "smarty/smarty": "^5.0"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "description": "Starter PHP application with Smarty and Rapira",
+    "license": "proprietary"
+}
