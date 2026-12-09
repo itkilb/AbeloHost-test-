@@ -9,3 +9,4 @@
 /storage/smarty/cache/*
 !/storage/smarty/cache/.gitkeep
 /node_modules/
+/.phpunit.cache/

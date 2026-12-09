@@ -27,7 +27,10 @@
         "db:setup": [
             "@db:migrate",
             "@db:seed"
-        ]
+        ],
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite Unit",
+        "test:integration": "phpunit --testsuite Integration"
     },
     "scripts-descriptions": {
         "db:migrate": "Create database tables",
@@ -36,6 +39,7 @@
         "db:setup": "Create and populate database"
     },
     "require-dev": {
-        "fakerphp/faker": "^1.24"
+        "fakerphp/faker": "^1.24",
+        "phpunit/phpunit": "^12.5"
     }
 }

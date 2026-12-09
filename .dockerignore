@@ -6,3 +6,4 @@ var
 storage/smarty/compile/*
 storage/smarty/cache/*
 node_modules
+.phpunit.cache
